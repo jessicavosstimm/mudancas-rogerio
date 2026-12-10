@@ -1,12 +1,9 @@
 .shell {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: clamp(1.25rem, 3vw, 2.5rem);
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(1.5rem, 3.5vw, 2.75rem);
   align-items: start;
-  background: color-mix(in srgb, var(--paper) 88%, white);
-  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-  box-shadow: 0 24px 60px color-mix(in srgb, var(--ink) 14%, transparent);
-  padding: clamp(1.25rem, 3vw, 2rem);
+  padding: clamp(0.25rem, 1vw, 0.5rem) 0 0;
   animation: rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -14,99 +11,213 @@
 .summary {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.05rem;
 }
 
 .formHeader h2,
 .summary h2 {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+  letter-spacing: -0.03em;
   color: var(--ink);
+  line-height: 1.1;
 }
 
 .kicker {
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--sage);
+  color: var(--steel);
   font-weight: 700;
 }
 
 .lede,
-.hint,
-.hintInline {
+.hint {
   color: var(--muted);
   font-size: 0.95rem;
   line-height: 1.5;
 }
 
-.hintInline {
-  font-size: 0.85rem;
+/* ── Floating labels (Bencho label-input adapted) ───────── */
+
+.floatField {
+  position: relative;
+  padding-top: 0.55rem;
 }
 
-.field {
+.floatControl {
+  appearance: none;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 1.05rem 0.95rem 0.55rem;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, white 72%, var(--mist));
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    background 220ms ease;
+}
+
+.floatControl:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--citrus) 35%, transparent);
+  background: #fff;
+}
+
+.floatLabel {
+  position: absolute;
+  left: 0.95rem;
+  top: calc(0.55rem + 1.55rem);
+  transform: translateY(-50%);
+  font-size: 1rem;
+  color: var(--muted);
+  pointer-events: none;
+  transform-origin: left center;
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms ease,
+    font-size 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.floatField[data-filled="true"] .floatLabel,
+.floatField:focus-within .floatLabel,
+.floatControl:not(:placeholder-shown) + .floatLabel {
+  top: calc(0.55rem + 0.55rem);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--steel);
+  transform: translateY(-50%);
+}
+
+.floatField select.floatControl {
+  padding-top: 1.15rem;
+  padding-bottom: 0.45rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+    linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) calc(50% + 2px),
+    calc(100% - 12px) calc(50% + 2px);
+  background-size:
+    6px 6px,
+    6px 6px;
+  background-repeat: no-repeat;
+}
+
+.floatField .hint {
+  margin-top: 0.45rem;
+}
+
+/* ── Filter chips (Bencho filter-chips adapted) ──────────── */
+
+.chipFieldset {
+  border: 0;
+  padding: 0;
+  margin: 0.15rem 0 0;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.75rem;
 }
 
-.field label,
-.fieldset legend,
-.inlineField label {
-  font-weight: 600;
+.chipFieldset legend {
+  font-weight: 700;
   color: var(--ink);
   font-size: 0.92rem;
+  margin-bottom: 0.15rem;
+  padding: 0;
 }
 
-.field input,
-.field select,
-.inlineField input {
-  appearance: none;
-  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
-  background: #fff;
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.35rem;
+  padding: 0.35rem 0.85rem 0.35rem 0.65rem;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, white 70%, var(--mist));
   color: var(--ink);
-  padding: 0.75rem 0.9rem;
   font: inherit;
-  border-radius: 0;
-  transition: border-color 160ms ease, box-shadow 160ms ease;
-}
-
-.field input:focus,
-.field select:focus,
-.inlineField input:focus {
-  outline: none;
-  border-color: var(--sage);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sage) 22%, transparent);
-}
-
-.fieldset {
-  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-  padding: 0.9rem 1rem 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.fieldset legend {
-  padding: 0 0.35rem;
-}
-
-.check {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.65rem;
-  line-height: 1.35;
-  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
   cursor: pointer;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    scale 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent);
 }
 
-.check input {
-  margin-top: 0.2rem;
-  accent-color: var(--sage);
-  width: 1.05rem;
-  height: 1.05rem;
+.chip:active {
+  scale: 0.96;
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--citrus);
+  outline-offset: 2px;
+}
+
+.chip[data-on] {
+  background: var(--ink);
+  color: var(--citrus);
+  box-shadow: none;
+}
+
+.chipMark {
+  display: block;
+  overflow: visible;
+  flex: none;
+}
+
+.chipMark path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  transform-box: view-box;
+  transform-origin: 7px 7px;
+  transition: transform 420ms cubic-bezier(0.24, 1.34, 0.38, 1);
+}
+
+.chip[data-on] .chipA {
+  transform: translate(1.5px, 0.2px) rotate(42deg) scaleY(0.9);
+}
+
+.chip[data-on] .chipB {
+  transform: translate(-2.6px, 1.85px) rotate(44deg) scaleX(0.43);
+}
+
+.chipText {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+  gap: 0.05rem;
+}
+
+.chipText small {
+  font-size: 0.68rem;
+  font-weight: 600;
+  opacity: 0.72;
+  letter-spacing: 0.02em;
+}
+
+.chip[data-on] .chipText small {
+  color: color-mix(in srgb, var(--citrus) 75%, white);
+  opacity: 1;
 }
 
 .row {
@@ -115,35 +226,36 @@
   gap: 0.85rem;
 }
 
-.inlineField {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  gap: 0.65rem;
-  align-items: center;
-  margin-top: 0.25rem;
-}
-
-.inlineField input {
-  width: 5.5rem;
-}
+/* ── Summary panel (not a “card deck”; interactive quote surface) ── */
 
 .summary {
   background:
-    linear-gradient(160deg, color-mix(in srgb, var(--sage) 92%, black), var(--ink));
-  color: #f4f7f5;
-  padding: clamp(1.2rem, 2.5vw, 1.75rem);
+    radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--citrus) 18%, transparent), transparent 55%),
+    linear-gradient(165deg, #13201c 0%, var(--ink) 55%, #0a1210 100%);
+  color: #eef5f1;
+  padding: clamp(1.35rem, 3vw, 1.9rem);
+  border-radius: 22px;
   min-height: 100%;
   position: relative;
   overflow: hidden;
+  isolation: isolate;
 }
 
 .summary::before {
   content: "";
   position: absolute;
-  inset: auto -20% -30% 20%;
-  height: 70%;
-  background: radial-gradient(circle at center, color-mix(in srgb, var(--copper) 35%, transparent), transparent 70%);
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      -18deg,
+      transparent,
+      transparent 18px,
+      color-mix(in srgb, white 3.5%, transparent) 18px,
+      color-mix(in srgb, white 3.5%, transparent) 19px
+    );
+  opacity: 0.55;
   pointer-events: none;
+  z-index: 0;
 }
 
 .summary > * {
@@ -152,19 +264,27 @@
 }
 
 .summary .kicker {
-  color: color-mix(in srgb, var(--copper) 80%, white);
+  color: var(--citrus);
 }
 
 .summary h2 {
   color: #fff;
 }
 
+.summary[data-shake="a"] {
+  animation: shake-a 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.summary[data-shake="b"] {
+  animation: shake-b 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .lines {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
-  margin: 0.4rem 0 0;
+  gap: 0.65rem;
+  margin: 0.25rem 0 0;
   padding: 0;
 }
 
@@ -172,17 +292,17 @@
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  font-size: 0.95rem;
-  border-bottom: 1px solid color-mix(in srgb, white 14%, transparent);
-  padding-bottom: 0.55rem;
+  font-size: 0.93rem;
+  border-bottom: 1px solid color-mix(in srgb, white 12%, transparent);
+  padding-bottom: 0.5rem;
 }
 
 .lines span {
-  opacity: 0.9;
+  opacity: 0.88;
 }
 
 .discount {
-  color: #d9f5c8;
+  color: #d7f98a;
 }
 
 .total {
@@ -190,57 +310,161 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 1rem;
-  margin-top: 0.35rem;
-  padding-top: 0.35rem;
+  margin-top: 0.2rem;
+  padding-top: 0.2rem;
 }
 
 .total span {
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
   font-weight: 700;
+  opacity: 0.8;
 }
 
-.total strong {
-  font-family: var(--font-display);
-  font-size: clamp(1.8rem, 3vw, 2.35rem);
-  letter-spacing: -0.03em;
-  animation: pulseTotal 420ms ease;
+.totalDigits {
+  font-size: clamp(1.85rem, 3.2vw, 2.45rem);
+  color: #fff;
 }
 
 .protocolBox {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  padding: 0.9rem 1rem;
-  background: color-mix(in srgb, black 22%, transparent);
-  border: 1px solid color-mix(in srgb, white 16%, transparent);
+  padding: 0.95rem 1rem;
+  background: color-mix(in srgb, black 28%, transparent);
+  border: 1px solid color-mix(in srgb, white 14%, transparent);
+  border-radius: 16px;
+  transition:
+    border-color 280ms ease,
+    background 280ms ease,
+    box-shadow 280ms ease;
+}
+
+.protocolBox[data-ready] {
+  border-color: color-mix(in srgb, var(--citrus) 55%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--citrus) 25%, transparent);
+  background: color-mix(in srgb, var(--citrus) 10%, black 35%);
 }
 
 .protocolBox span {
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  opacity: 0.8;
+  opacity: 0.78;
 }
 
-.protocolBox strong {
+.protocolValue {
   font-family: var(--font-mono);
   font-size: 1.15rem;
+  font-weight: 500;
 }
 
-.protocolBox .hint {
-  color: color-mix(in srgb, white 75%, transparent);
+.protocolBox .hint,
+.successCue {
+  color: color-mix(in srgb, white 78%, transparent);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.successCue {
+  color: var(--citrus);
+  font-weight: 600;
+  animation: fadeIn 420ms ease both;
 }
 
 .actions {
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
-  margin-top: 0.35rem;
+  margin-top: 0.2rem;
 }
 
-.primary,
+/* ── Sweep primary CTA (Bencho sweep-button, citrus palette) ── */
+
+.primary {
+  --a: 0.42;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 3.15rem;
+  padding: 0.85rem 1.2rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--citrus);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: sweep-turn 5.2s linear infinite;
+  transition: scale 220ms cubic-bezier(0.24, 1.34, 0.38, 1);
+}
+
+.primary::before,
+.primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.primary::before {
+  background:
+    radial-gradient(40% 120% at 20% 0%, rgba(255, 236, 120, var(--a)), transparent 75%),
+    radial-gradient(40% 120% at 80% 0%, rgba(180, 230, 90, var(--a)), transparent 75%),
+    radial-gradient(40% 120% at 80% 100%, rgba(90, 200, 170, var(--a)), transparent 75%),
+    radial-gradient(40% 120% at 20% 100%, rgba(250, 210, 70, var(--a)), transparent 75%);
+  -webkit-mask-image: conic-gradient(
+    from var(--swb-turn, 0deg),
+    transparent 0deg,
+    transparent 120deg,
+    #000 200deg,
+    #000 250deg,
+    transparent 330deg
+  );
+  mask-image: conic-gradient(
+    from var(--swb-turn, 0deg),
+    transparent 0deg,
+    transparent 120deg,
+    #000 200deg,
+    #000 250deg,
+    transparent 330deg
+  );
+  filter: saturate(1.25);
+}
+
+.primary[data-line]::after {
+  padding: 2px;
+  opacity: 1;
+  background: conic-gradient(
+    from var(--swb-turn, 0deg),
+    transparent 0deg,
+    transparent 190deg,
+    rgba(255, 250, 180, 0.55) 215deg,
+    rgba(210, 255, 120, 0.85) 230deg,
+    rgba(120, 220, 180, 0.5) 245deg,
+    transparent 270deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.primary:hover:not(:disabled) {
+  scale: 0.985;
+}
+
+.primary:active:not(:disabled) {
+  scale: 0.96;
+}
+
 .whatsapp {
   display: inline-flex;
   justify-content: center;
@@ -248,38 +472,48 @@
   min-height: 3rem;
   padding: 0.85rem 1.1rem;
   border: none;
+  border-radius: 999px;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
   text-decoration: none;
-  transition: transform 160ms ease, filter 160ms ease, opacity 160ms ease;
-}
-
-.primary {
-  background: var(--copper);
-  color: #1a1208;
-}
-
-.whatsapp {
   background: #fff;
   color: var(--ink);
+  transition:
+    transform 160ms ease,
+    filter 160ms ease,
+    opacity 160ms ease;
 }
 
-.primary:hover:not(:disabled),
 .whatsapp:hover:not(:disabled) {
   transform: translateY(-1px);
-  filter: brightness(1.05);
+  filter: brightness(1.03);
 }
 
 .primary:disabled,
 .whatsapp:disabled {
-  opacity: 0.55;
+  opacity: 0.5;
   cursor: not-allowed;
+  animation: none;
+}
+
+.flowHint {
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, white 62%, transparent);
+  text-align: center;
+  line-height: 1.4;
 }
 
 .error {
-  color: #ffd0c8;
+  color: #ffc9bc;
   font-size: 0.92rem;
+}
+
+@keyframes sweep-turn {
+  to {
+    --swb-turn: 360deg;
+  }
 }
 
 @keyframes rise {
@@ -293,14 +527,59 @@
   }
 }
 
-@keyframes pulseTotal {
+@keyframes fadeIn {
   from {
-    opacity: 0.4;
+    opacity: 0;
     transform: translateY(4px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
+  }
+}
+
+@keyframes shake-a {
+  0%,
+  100% {
+    translate: 0;
+  }
+  25% {
+    translate: -6px;
+  }
+  60% {
+    translate: 5px;
+  }
+}
+
+@keyframes shake-b {
+  0%,
+  100% {
+    translate: 0;
+  }
+  25% {
+    translate: -6px;
+  }
+  60% {
+    translate: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary {
+    animation: none;
+  }
+
+  .chipMark path,
+  .chip {
+    transition: none;
+  }
+
+  .floatLabel {
+    transition-duration: 1ms;
+  }
+
+  .successCue {
+    animation: none;
   }
 }
 
@@ -309,11 +588,12 @@
     grid-template-columns: 1fr;
   }
 
-  .inlineField {
+  .row {
     grid-template-columns: 1fr;
   }
 
-  .inlineField input {
-    width: 100%;
+  .summary {
+    position: sticky;
+    bottom: 0.75rem;
   }
 }

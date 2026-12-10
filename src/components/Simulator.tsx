@@ -9,6 +9,8 @@ import {
 } from "@/lib/pricing";
 import { saveOrcamento } from "@/lib/orcamentos";
 import { buildWhatsAppMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
+import { playLanded, playPress } from "@/lib/sounds";
+import PriceDigits from "./PriceDigits";
 import styles from "./Simulator.module.css";
 
 const initial: QuoteInput = {
@@ -24,12 +26,25 @@ const initial: QuoteInput = {
   weekend: false,
 };
 
+const EXTRA_CHIPS: {
+  key: keyof Pick<QuoteInput, "desmontagem" | "embalagem" | "icamento" | "guardaMoveis" | "weekend">;
+  label: string;
+  priceHint: string;
+}[] = [
+  { key: "desmontagem", label: "Desmontagem", priceHint: formatBRL(EXTRA_PRICES.desmontagem) },
+  { key: "embalagem", label: "Embalagem", priceHint: formatBRL(EXTRA_PRICES.embalagem) },
+  { key: "icamento", label: "Içamento", priceHint: formatBRL(EXTRA_PRICES.icamento) },
+  { key: "guardaMoveis", label: "Guarda-móveis", priceHint: formatBRL(EXTRA_PRICES.guardaMoveis) },
+  { key: "weekend", label: "Fim de semana", priceHint: "+15%" },
+];
+
 export default function Simulator() {
   const [input, setInput] = useState<QuoteInput>(initial);
   const [protocol, setProtocol] = useState<string | null>(null);
   const [saveMode, setSaveMode] = useState<"supabase" | "local" | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [shake, setShake] = useState(0);
 
   const quote = useMemo(() => {
     try {
@@ -46,16 +61,27 @@ export default function Simulator() {
     setInput((prev) => ({ ...prev, [key]: value }));
   }
 
+  function flipChip(key: (typeof EXTRA_CHIPS)[number]["key"]) {
+    playPress();
+    patch(key, !input[key]);
+  }
+
   async function handleGenerate() {
-    if (!quote) return;
+    if (!quote) {
+      setShake((n) => n + 1);
+      return;
+    }
+    playPress();
     setSaving(true);
     setError(null);
     try {
       const saved = await saveOrcamento(input, quote);
       setProtocol(saved.protocol);
       setSaveMode(saved.mode);
+      playLanded();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Não foi possível gerar o protocolo.");
+      setShake((n) => n + 1);
     } finally {
       setSaving(false);
     }
@@ -66,23 +92,26 @@ export default function Simulator() {
       ? buildWhatsAppUrl(buildWhatsAppMessage(input, quote, protocol))
       : null;
 
+  const stage = saving ? "busy" : protocol ? "done" : "idle";
+
   return (
-    <section className={styles.shell} aria-labelledby="sim-title">
+    <section id="simulador" className={styles.shell} aria-labelledby="sim-title">
       <div className={styles.formPane}>
         <header className={styles.formHeader}>
-          <p className={styles.kicker}>Simulador</p>
+          <p className={styles.kicker}>Passo a passo</p>
           <h2 id="sim-title">Monte o orçamento</h2>
           <p className={styles.lede}>
-            Cada escolha atualiza o valor na hora. Gere o protocolo e envie pelo WhatsApp.
+            Cada escolha atualiza o total ao vivo. Gere o protocolo e envie no WhatsApp.
           </p>
         </header>
 
-        <div className={styles.field}>
-          <label htmlFor="rooms">Cômodos</label>
+        <div className={styles.floatField} data-filled={true}>
           <select
             id="rooms"
+            className={styles.floatControl}
             value={input.rooms}
             onChange={(e) => patch("rooms", Number(e.target.value))}
+            aria-label="Cômodos"
           >
             <option value={1}>1 — kitnet (R$ 450)</option>
             <option value={2}>2 cômodos (R$ 700)</option>
@@ -90,111 +119,123 @@ export default function Simulator() {
             <option value={4}>4 cômodos (R$ 1.300)</option>
             <option value={5}>5 ou mais (R$ 1.650)</option>
           </select>
+          <label htmlFor="rooms" className={styles.floatLabel}>
+            Cômodos
+          </label>
         </div>
 
-        <div className={styles.field}>
-          <label htmlFor="distance">Distância (km)</label>
+        <div
+          className={styles.floatField}
+          data-filled={String(input.distanceKm).length > 0}
+        >
           <input
             id="distance"
+            className={styles.floatControl}
             type="number"
             min={0}
             step={1}
             value={input.distanceKm}
             onChange={(e) => patch("distanceKm", Number(e.target.value) || 0)}
+            placeholder=" "
           />
+          <label htmlFor="distance" className={styles.floatLabel}>
+            Distância (km)
+          </label>
           <p className={styles.hint}>
             0 = mesma cidade · até 100 = vizinha · acima de 100 = outra região
           </p>
         </div>
 
-        <fieldset className={styles.fieldset}>
-          <legend>Extras</legend>
-          <label className={styles.check}>
-            <input
-              type="checkbox"
-              checked={input.desmontagem}
-              onChange={(e) => patch("desmontagem", e.target.checked)}
-            />
-            Desmontagem/montagem ({formatBRL(EXTRA_PRICES.desmontagem)})
-          </label>
-          <label className={styles.check}>
-            <input
-              type="checkbox"
-              checked={input.embalagem}
-              onChange={(e) => patch("embalagem", e.target.checked)}
-            />
-            Embalagem ({formatBRL(EXTRA_PRICES.embalagem)})
-          </label>
-          <label className={styles.check}>
-            <input
-              type="checkbox"
-              checked={input.icamento}
-              onChange={(e) => patch("icamento", e.target.checked)}
-            />
-            Içamento por janela ({formatBRL(EXTRA_PRICES.icamento)})
-          </label>
-          <label className={styles.check}>
-            <input
-              type="checkbox"
-              checked={input.guardaMoveis}
-              onChange={(e) => patch("guardaMoveis", e.target.checked)}
-            />
-            Guarda-móveis 30 dias ({formatBRL(EXTRA_PRICES.guardaMoveis)})
-          </label>
-          <div className={styles.inlineField}>
-            <label htmlFor="heavy">Itens pesados</label>
+        <fieldset className={styles.chipFieldset}>
+          <legend>Extras e condições</legend>
+          <div className={styles.chips} role="group" aria-label="Extras">
+            {EXTRA_CHIPS.map((chip) => {
+              const on = input[chip.key];
+              return (
+                <button
+                  key={chip.key}
+                  type="button"
+                  className={styles.chip}
+                  aria-pressed={on}
+                  data-on={on || undefined}
+                  onClick={() => flipChip(chip.key)}
+                >
+                  <svg className={styles.chipMark} viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
+                    <path className={styles.chipA} d="M7 2.5v9" />
+                    <path className={styles.chipB} d="M2.5 7h9" />
+                  </svg>
+                  <span className={styles.chipText}>
+                    {chip.label}
+                    <small>{chip.priceHint}</small>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
+
+        <div className={styles.row}>
+          <div className={styles.floatField} data-filled>
             <input
               id="heavy"
+              className={styles.floatControl}
               type="number"
               min={0}
               step={1}
               value={input.heavyItems}
               onChange={(e) => patch("heavyItems", Number(e.target.value) || 0)}
+              placeholder=" "
             />
-            <span className={styles.hintInline}>
-              {formatBRL(EXTRA_PRICES.heavyItem)} / item
-            </span>
+            <label htmlFor="heavy" className={styles.floatLabel}>
+              Itens pesados
+            </label>
+            <p className={styles.hint}>{formatBRL(EXTRA_PRICES.heavyItem)} / item</p>
           </div>
-        </fieldset>
+        </div>
 
         <div className={styles.row}>
-          <div className={styles.field}>
-            <label htmlFor="floorOrigin">Andar origem</label>
+          <div className={styles.floatField} data-filled>
             <input
               id="floorOrigin"
+              className={styles.floatControl}
               type="number"
               min={0}
               step={1}
               value={input.floorOrigin}
               onChange={(e) => patch("floorOrigin", Number(e.target.value) || 0)}
+              placeholder=" "
             />
+            <label htmlFor="floorOrigin" className={styles.floatLabel}>
+              Andar origem
+            </label>
           </div>
-          <div className={styles.field}>
-            <label htmlFor="floorDest">Andar destino</label>
+          <div className={styles.floatField} data-filled>
             <input
               id="floorDest"
+              className={styles.floatControl}
               type="number"
               min={0}
               step={1}
               value={input.floorDest}
               onChange={(e) => patch("floorDest", Number(e.target.value) || 0)}
+              placeholder=" "
             />
+            <label htmlFor="floorDest" className={styles.floatLabel}>
+              Andar destino
+            </label>
           </div>
         </div>
-        <p className={styles.hint}>Sem elevador: R$ 90 por andar a partir do 2º (origem + destino).</p>
-
-        <label className={styles.check}>
-          <input
-            type="checkbox"
-            checked={input.weekend}
-            onChange={(e) => patch("weekend", e.target.checked)}
-          />
-          Fim de semana / feriado (+15% no total)
-        </label>
+        <p className={styles.hint}>
+          Sem elevador: R$ 90 por andar a partir do 2º (origem + destino).
+        </p>
       </div>
 
-      <aside className={styles.summary} aria-live="polite">
-        <p className={styles.kicker}>Composição</p>
+      <aside
+        className={styles.summary}
+        aria-live="polite"
+        data-shake={shake === 0 ? undefined : shake % 2 ? "a" : "b"}
+      >
+        <p className={styles.kicker}>Composição ao vivo</p>
         <h2>Seu orçamento</h2>
 
         {quote ? (
@@ -211,23 +252,30 @@ export default function Simulator() {
             </ul>
             <div className={styles.total}>
               <span>Total estimado</span>
-              <strong>{formatBRL(quote.total)}</strong>
+              <PriceDigits value={quote.total} className={styles.totalDigits} />
             </div>
           </>
         ) : (
           <p className={styles.error}>Revise os valores numéricos do formulário.</p>
         )}
 
-        <div className={styles.protocolBox}>
+        <div className={styles.protocolBox} data-stage={stage} data-ready={Boolean(protocol) || undefined}>
           <span>Protocolo</span>
-          <strong>{protocol ?? "— gere para obter o número"}</strong>
+          <strong className={styles.protocolValue}>
+            {saving ? "Gerando…" : protocol ?? "Aguardando geração"}
+          </strong>
           {saveMode === "local" && (
             <p className={styles.hint}>
-              Modo local (sem Supabase). O número fica neste navegador até você conectar o banco.
+              Modo local (sem Supabase). O número fica neste navegador até conectar o banco.
             </p>
           )}
           {saveMode === "supabase" && (
             <p className={styles.hint}>Salvo no Supabase com sequência oficial.</p>
+          )}
+          {protocol && (
+            <p className={styles.successCue} role="status">
+              Pronto — envie no WhatsApp com a mensagem montada.
+            </p>
           )}
         </div>
 
@@ -237,10 +285,11 @@ export default function Simulator() {
           <button
             type="button"
             className={styles.primary}
+            data-line
             onClick={handleGenerate}
             disabled={!quote || saving}
           >
-            {saving ? "Gerando…" : "Gerar protocolo"}
+            {saving ? "Gerando…" : protocol ? "Gerar de novo" : "Gerar protocolo"}
           </button>
           {whatsappUrl ? (
             <a
@@ -248,6 +297,7 @@ export default function Simulator() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => playPress(0.5)}
             >
               Enviar no WhatsApp
             </a>
@@ -256,6 +306,9 @@ export default function Simulator() {
               Enviar no WhatsApp
             </button>
           )}
+          <p className={styles.flowHint}>
+            1. Ajuste o orçamento · 2. Gere o protocolo · 3. Abra o WhatsApp
+          </p>
         </div>
       </aside>
     </section>
