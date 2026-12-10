@@ -12,10 +12,16 @@
 .hero {
   position: relative;
   display: grid;
-  align-content: end;
+  align-content: center;
   min-height: min(78vh, 680px);
-  margin: calc(clamp(1.25rem, 4vw, 3rem) * -1) calc(clamp(1.25rem, 4vw, 3rem) * -1) 0;
-  padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem) clamp(2rem, 5vw, 3.25rem);
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-top: calc(clamp(1.25rem, 4vw, 3rem) * -1);
+  padding:
+    clamp(2.5rem, 7vw, 5rem)
+    max(clamp(1.25rem, 4vw, 3rem), calc(50vw - 560px))
+    clamp(2.25rem, 5vw, 3.5rem);
   overflow: hidden;
   isolation: isolate;
 }
@@ -24,15 +30,15 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: linear-gradient(180deg, #fbfbfd 0%, #f5f5f7 48%, #ebebed 100%);
+  background: linear-gradient(180deg, #fbfbfd 0%, #f5f5f7 52%, #ebebed 100%);
 }
 
 .heroWash {
   position: absolute;
-  inset: -10% -5% 18% -5%;
+  inset: -10% -5% 10% -5%;
   background:
-    radial-gradient(55% 48% at 72% 42%, rgba(0, 113, 227, 0.16), transparent 70%),
-    radial-gradient(42% 36% at 28% 58%, rgba(255, 255, 255, 0.95), transparent 68%);
+    radial-gradient(50% 46% at 78% 38%, rgba(0, 113, 227, 0.18), transparent 72%),
+    radial-gradient(40% 34% at 22% 62%, rgba(255, 255, 255, 0.95), transparent 70%);
   animation: washIn 900ms var(--ease-out) both;
 }
 
@@ -41,17 +47,17 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 22%;
-  background: linear-gradient(180deg, transparent, rgba(29, 29, 31, 0.04));
-  border-top: 1px solid var(--line);
+  height: 12%;
+  background: linear-gradient(180deg, transparent, rgba(29, 29, 31, 0.035));
+  border-top: 0;
 }
 
 .truck {
   position: absolute;
-  right: max(4%, calc(50% - 28rem));
-  bottom: 18%;
-  width: min(52%, 420px);
-  height: 150px;
+  right: max(6%, calc(50% - 18rem));
+  bottom: 14%;
+  width: min(38%, 360px);
+  height: 148px;
   z-index: 1;
   animation: floatIn 1100ms var(--ease-out) 80ms both;
   filter: drop-shadow(0 22px 36px rgba(0, 0, 0, 0.1));
@@ -64,10 +70,12 @@
   bottom: 34px;
   width: 34%;
   height: 58%;
-  background: linear-gradient(160deg, #f2f2f4 0%, #d8d8dc 100%);
+  background: linear-gradient(160deg, #c9ced8 0%, #8e96a5 100%);
   border-radius: 18px 8px 8px 10px;
   clip-path: polygon(0 30%, 52% 30%, 76% 0, 100% 0, 100% 100%, 0 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset -8px 0 0 rgba(0, 113, 227, 0.12);
 }
 
 .box {
@@ -118,7 +126,7 @@
   z-index: 2;
   display: grid;
   gap: 1rem;
-  max-width: 36rem;
+  max-width: 34rem;
   animation: fadeUp 700ms var(--ease-out) both;
 }
 
@@ -205,9 +213,10 @@
 .flowStrip {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  font-size: clamp(1rem, 2vw, 1.15rem);
   letter-spacing: -0.02em;
-  color: var(--muted);
+  color: var(--ink);
+  opacity: 0.72;
   border-top: 1px solid var(--line);
   padding-top: 1.1rem;
 }

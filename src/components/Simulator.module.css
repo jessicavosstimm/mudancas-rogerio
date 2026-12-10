@@ -424,7 +424,7 @@
 
 .primary:disabled,
 .whatsapp:disabled {
-  opacity: 0.45;
+  opacity: 0.58;
   cursor: not-allowed;
   box-shadow: none;
 }
