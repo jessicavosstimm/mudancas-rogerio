@@ -383,7 +383,6 @@
 /* ── Sweep primary CTA (Bencho sweep-button, citrus palette) ── */
 
 .primary {
-  --a: 0.42;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -401,60 +400,34 @@
   letter-spacing: -0.01em;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  animation: sweep-turn 5.2s linear infinite;
   transition: scale 220ms cubic-bezier(0.24, 1.34, 0.38, 1);
-}
-
-.primary::before,
-.primary::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
+  box-shadow: 0 0 0 1px color-mix(in srgb, white 25%, transparent);
 }
 
 .primary::before {
-  background:
-    radial-gradient(40% 120% at 20% 0%, rgba(255, 236, 120, var(--a)), transparent 75%),
-    radial-gradient(40% 120% at 80% 0%, rgba(180, 230, 90, var(--a)), transparent 75%),
-    radial-gradient(40% 120% at 80% 100%, rgba(90, 200, 170, var(--a)), transparent 75%),
-    radial-gradient(40% 120% at 20% 100%, rgba(250, 210, 70, var(--a)), transparent 75%);
-  -webkit-mask-image: conic-gradient(
-    from var(--swb-turn, 0deg),
+  content: "";
+  position: absolute;
+  inset: -40%;
+  z-index: -1;
+  background: conic-gradient(
+    from 0deg,
     transparent 0deg,
-    transparent 120deg,
-    #000 200deg,
-    #000 250deg,
-    transparent 330deg
+    rgba(255, 250, 180, 0.55) 40deg,
+    rgba(210, 255, 120, 0.9) 70deg,
+    rgba(120, 220, 180, 0.45) 100deg,
+    transparent 140deg
   );
-  mask-image: conic-gradient(
-    from var(--swb-turn, 0deg),
-    transparent 0deg,
-    transparent 120deg,
-    #000 200deg,
-    #000 250deg,
-    transparent 330deg
-  );
-  filter: saturate(1.25);
+  animation: sweep-spin 5.2s linear infinite;
+  opacity: 0.85;
 }
 
-.primary[data-line]::after {
-  padding: 2px;
-  opacity: 1;
-  background: conic-gradient(
-    from var(--swb-turn, 0deg),
-    transparent 0deg,
-    transparent 190deg,
-    rgba(255, 250, 180, 0.55) 215deg,
-    rgba(210, 255, 120, 0.85) 230deg,
-    rgba(120, 220, 180, 0.5) 245deg,
-    transparent 270deg
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+.primary::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--citrus);
 }
 
 .primary:hover:not(:disabled) {
@@ -494,6 +467,9 @@
 .whatsapp:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+.primary:disabled::before {
   animation: none;
 }
 
@@ -510,9 +486,9 @@
   font-size: 0.92rem;
 }
 
-@keyframes sweep-turn {
+@keyframes sweep-spin {
   to {
-    --swb-turn: 360deg;
+    transform: rotate(360deg);
   }
 }
 

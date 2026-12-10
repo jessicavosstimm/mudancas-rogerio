@@ -285,7 +285,6 @@ export default function Simulator() {
           <button
             type="button"
             className={styles.primary}
-            data-line
             onClick={handleGenerate}
             disabled={!quote || saving}
           >

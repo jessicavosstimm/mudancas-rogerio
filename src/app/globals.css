@@ -78,12 +78,6 @@ select {
   font: inherit;
 }
 
-@property --swb-turn {
-  syntax: "<angle>";
-  inherits: true;
-  initial-value: 0deg;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
