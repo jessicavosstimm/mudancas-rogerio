@@ -1,4 +1,4 @@
-/** Bencho UI sounds (Web Audio) — press + landed. No audio files. */
+/** Bencho UI sounds (Web Audio) — press, nib, landed. No audio files. */
 
 type Note = {
   hz: number;
@@ -81,6 +81,13 @@ const pressNotes: Note[] = [
   { hz: 168, ms: 95, gain: 0.028, wave: "sine", cut: 480, atk: 14 },
 ];
 
+/** Bencho `nib` — tiny soft click for calm chip taps. */
+const nibNotes: Note[] = [
+  { hz: 1900, ms: 12, gain: 0.058, noise: "bandpass", q: 2.5, atk: 1 },
+  { hz: 2250, to: 2000, ms: 12, gain: 0.046, atk: 1 },
+  { hz: 300, ms: 10, gain: 0.023, atk: 1 },
+];
+
 const landedNotes: Note[] = [
   { hz: 330, to: 620, ms: 120, gain: 0.018, wave: "triangle", cut: 1400, atk: 30 },
   { hz: 784, ms: 120, gain: 0.04, wave: "sine", cut: 2600, atk: 4, at: 70 },
@@ -89,5 +96,6 @@ const landedNotes: Note[] = [
   { hz: 2638, ms: 320, gain: 0.007, wave: "sine", atk: 8, at: 215 },
 ];
 
-export const playPress = (volume = 0.7) => playNotes(pressNotes, volume);
-export const playLanded = (volume = 0.75) => playNotes(landedNotes, volume);
+export const playPress = (volume = 0.55) => playNotes(pressNotes, volume);
+export const playNib = (volume = 0.45) => playNotes(nibNotes, volume);
+export const playLanded = (volume = 0.55) => playNotes(landedNotes, volume);
