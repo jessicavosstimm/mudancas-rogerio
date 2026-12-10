@@ -5,14 +5,27 @@ export default function Home() {
   return (
     <main className={styles.page}>
       <header className={styles.hero}>
+        <div className={styles.heroPlane} aria-hidden="true">
+          <div className={styles.heroWash} />
+          <div className={styles.ground} />
+        </div>
+
+        <div className={styles.truck} aria-hidden="true">
+          <span className={styles.cabin} />
+          <span className={styles.box} />
+          <span className={styles.stripe} />
+          <span className={styles.wheel} data-pos="front" />
+          <span className={styles.wheel} data-pos="rear" />
+        </div>
+
         <div className={styles.heroCopy}>
           <p className={styles.brand}>Mudanças Rogério</p>
           <h1 className={styles.headline}>
             Orçamento claro em minutos — protocolo pronto pro WhatsApp.
           </h1>
           <p className={styles.support}>
-            Escolha cômodos, distância e extras. Veja a composição ao vivo e mande o pedido
-            com número de protocolo.
+            Escolha cômodos, distância e extras. Veja a composição ao vivo e mande o
+            pedido com número de protocolo.
           </p>
           <div className={styles.ctaGroup}>
             <a className={styles.ctaPrimary} href="#simulador">
@@ -22,18 +35,6 @@ export default function Home() {
               Como funciona
             </a>
           </div>
-        </div>
-
-        <div className={styles.heroVisual} aria-hidden="true">
-          <div className={styles.roadGlow} />
-          <div className={styles.truck}>
-            <span className={styles.cabin} />
-            <span className={styles.box} />
-            <span className={styles.wheel} data-pos="front" />
-            <span className={styles.wheel} data-pos="rear" />
-            <span className={styles.stripe} />
-          </div>
-          <div className={styles.roadLine} />
         </div>
       </header>
 

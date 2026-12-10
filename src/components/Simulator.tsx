@@ -9,7 +9,7 @@ import {
 } from "@/lib/pricing";
 import { saveOrcamento } from "@/lib/orcamentos";
 import { buildWhatsAppMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
-import { playLanded, playPress } from "@/lib/sounds";
+import { playLanded, playNib, playPress } from "@/lib/sounds";
 import PriceDigits from "./PriceDigits";
 import styles from "./Simulator.module.css";
 
@@ -62,7 +62,7 @@ export default function Simulator() {
   }
 
   function flipChip(key: (typeof EXTRA_CHIPS)[number]["key"]) {
-    playPress();
+    playNib();
     patch(key, !input[key]);
   }
 
