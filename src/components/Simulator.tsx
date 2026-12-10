@@ -105,13 +105,15 @@ export default function Simulator() {
           </p>
         </header>
 
-        <div className={styles.floatField} data-filled={true}>
+        <div className={styles.field}>
+          <label htmlFor="rooms" className={styles.label}>
+            Cômodos
+          </label>
           <select
             id="rooms"
-            className={styles.floatControl}
+            className={styles.control}
             value={input.rooms}
             onChange={(e) => patch("rooms", Number(e.target.value))}
-            aria-label="Cômodos"
           >
             <option value={1}>1 — kitnet (R$ 450)</option>
             <option value={2}>2 cômodos (R$ 700)</option>
@@ -119,28 +121,21 @@ export default function Simulator() {
             <option value={4}>4 cômodos (R$ 1.300)</option>
             <option value={5}>5 ou mais (R$ 1.650)</option>
           </select>
-          <label htmlFor="rooms" className={styles.floatLabel}>
-            Cômodos
-          </label>
         </div>
 
-        <div
-          className={styles.floatField}
-          data-filled={String(input.distanceKm).length > 0}
-        >
+        <div className={styles.field}>
+          <label htmlFor="distance" className={styles.label}>
+            Distância (km)
+          </label>
           <input
             id="distance"
-            className={styles.floatControl}
+            className={styles.control}
             type="number"
             min={0}
             step={1}
             value={input.distanceKm}
             onChange={(e) => patch("distanceKm", Number(e.target.value) || 0)}
-            placeholder=" "
           />
-          <label htmlFor="distance" className={styles.floatLabel}>
-            Distância (km)
-          </label>
           <p className={styles.hint}>
             0 = mesma cidade · até 100 = vizinha · acima de 100 = outra região
           </p>
@@ -175,54 +170,51 @@ export default function Simulator() {
         </fieldset>
 
         <div className={styles.row}>
-          <div className={styles.floatField} data-filled>
+          <div className={styles.field}>
+            <label htmlFor="heavy" className={styles.label}>
+              Itens pesados
+            </label>
             <input
               id="heavy"
-              className={styles.floatControl}
+              className={styles.control}
               type="number"
               min={0}
               step={1}
               value={input.heavyItems}
               onChange={(e) => patch("heavyItems", Number(e.target.value) || 0)}
-              placeholder=" "
             />
-            <label htmlFor="heavy" className={styles.floatLabel}>
-              Itens pesados
-            </label>
             <p className={styles.hint}>{formatBRL(EXTRA_PRICES.heavyItem)} / item</p>
           </div>
         </div>
 
         <div className={styles.row}>
-          <div className={styles.floatField} data-filled>
+          <div className={styles.field}>
+            <label htmlFor="floorOrigin" className={styles.label}>
+              Andar origem
+            </label>
             <input
               id="floorOrigin"
-              className={styles.floatControl}
+              className={styles.control}
               type="number"
               min={0}
               step={1}
               value={input.floorOrigin}
               onChange={(e) => patch("floorOrigin", Number(e.target.value) || 0)}
-              placeholder=" "
             />
-            <label htmlFor="floorOrigin" className={styles.floatLabel}>
-              Andar origem
-            </label>
           </div>
-          <div className={styles.floatField} data-filled>
+          <div className={styles.field}>
+            <label htmlFor="floorDest" className={styles.label}>
+              Andar destino
+            </label>
             <input
               id="floorDest"
-              className={styles.floatControl}
+              className={styles.control}
               type="number"
               min={0}
               step={1}
               value={input.floorDest}
               onChange={(e) => patch("floorDest", Number(e.target.value) || 0)}
-              placeholder=" "
             />
-            <label htmlFor="floorDest" className={styles.floatLabel}>
-              Andar destino
-            </label>
           </div>
         </div>
         <p className={styles.hint}>

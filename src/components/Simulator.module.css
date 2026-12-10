@@ -39,16 +39,24 @@
   line-height: 1.5;
 }
 
-.floatField {
-  position: relative;
-  padding-top: 0.45rem;
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
 }
 
-.floatControl {
+.label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.control {
   appearance: none;
   width: 100%;
-  min-height: 3.35rem;
-  padding: 1.15rem 1rem 0.55rem;
+  min-height: 3.15rem;
+  padding: 0.85rem 1rem;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
   background: var(--surface);
@@ -61,57 +69,29 @@
     background 200ms ease;
 }
 
-.floatControl:focus {
+.control:focus {
   outline: none;
   border-color: var(--blue);
   box-shadow: 0 0 0 4px var(--blue-ring);
   background: #fff;
 }
 
-.floatLabel {
-  position: absolute;
-  left: 1rem;
-  top: calc(0.45rem + 1.6rem);
-  transform: translateY(-50%);
-  font-size: 1rem;
-  color: var(--muted);
-  pointer-events: none;
-  transform-origin: left center;
-  transition:
-    transform 380ms var(--ease-out),
-    color 200ms ease,
-    font-size 380ms var(--ease-out),
-    top 380ms var(--ease-out);
-}
-
-.floatField[data-filled="true"] .floatLabel,
-.floatField:focus-within .floatLabel,
-.floatControl:not(:placeholder-shown) + .floatLabel {
-  top: calc(0.45rem + 0.58rem);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--blue);
-  transform: translateY(-50%);
-}
-
-.floatField select.floatControl {
-  padding-top: 1.2rem;
-  padding-bottom: 0.5rem;
+.field select.control {
   background-image:
     linear-gradient(45deg, transparent 50%, var(--muted) 50%),
     linear-gradient(135deg, var(--muted) 50%, transparent 50%);
   background-position:
-    calc(100% - 18px) calc(50% + 2px),
-    calc(100% - 12px) calc(50% + 2px);
+    calc(100% - 18px) calc(50% + 1px),
+    calc(100% - 12px) calc(50% + 1px);
   background-size:
     6px 6px,
     6px 6px;
   background-repeat: no-repeat;
+  padding-right: 2.4rem;
 }
 
-.floatField .hint {
-  margin-top: 0.45rem;
+.field .hint {
+  margin-top: 0.1rem;
 }
 
 .chipFieldset {
@@ -496,10 +476,6 @@
   .primary,
   .whatsapp {
     transition: none;
-  }
-
-  .floatLabel {
-    transition-duration: 1ms;
   }
 
   .successCue,
