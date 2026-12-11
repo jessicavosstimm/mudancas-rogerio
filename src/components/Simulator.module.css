@@ -98,35 +98,37 @@
   border: 0;
   padding: 0;
   margin: 0.35rem 0 3.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.15rem;
+  /* Grid spaces legend → chips more reliably than flex on fieldset. */
+  display: grid;
+  gap: 1.25rem;
 }
 
 .chipFieldset legend {
   font-weight: 600;
   color: var(--ink);
   font-size: 0.95rem;
-  margin-bottom: 0.35rem;
+  margin: 0;
   padding: 0;
   letter-spacing: -0.01em;
   float: none;
-  width: 100%;
+  width: auto;
+  display: inline-block;
 }
 
 .chips {
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem;
-  padding-top: 0.15rem;
+  margin: 0;
+  padding: 0;
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.85rem;
   min-height: 2.65rem;
-  padding: 0.45rem 1.05rem 0.45rem 0.7rem;
+  padding: 0.45rem 1.1rem 0.45rem 0.75rem;
   border: 0;
   border-radius: var(--radius-pill);
   background: rgba(29, 29, 31, 0.05);
@@ -170,6 +172,7 @@
   height: 1rem;
   flex: none;
   align-self: center;
+  margin-right: 0.05rem;
   /* Keep + / ✓ inside the mark so strokes never eat the leading letter (Içamento). */
   overflow: hidden;
 }
