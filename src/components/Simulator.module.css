@@ -97,7 +97,8 @@
 .chipFieldset {
   border: 0;
   padding: 0;
-  margin: 0.35rem 0 3.5rem;
+  /* Section gaps come from .formPane (1.15rem) — keep Extras ↔ Itens pesados equal, not oversized. */
+  margin: 0;
   /* Grid spaces legend → chips more reliably than flex on fieldset. */
   display: grid;
   gap: 1.25rem;
