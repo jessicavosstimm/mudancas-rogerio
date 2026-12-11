@@ -155,10 +155,12 @@ export default function Simulator() {
                   data-on={on || undefined}
                   onClick={() => flipChip(chip.key)}
                 >
-                  <svg className={styles.chipMark} viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
-                    <path className={styles.chipA} d="M7 2.5v9" />
-                    <path className={styles.chipB} d="M2.5 7h9" />
-                  </svg>
+                  <span className={styles.chipMark} aria-hidden="true">
+                    <svg viewBox="0 0 14 14" width="14" height="14" focusable="false">
+                      <path className={styles.chipA} d="M7 2.5v9" />
+                      <path className={styles.chipB} d="M2.5 7h9" />
+                    </svg>
+                  </span>
                   <span className={styles.chipText}>
                     {chip.label}
                     <small>{chip.priceHint}</small>
