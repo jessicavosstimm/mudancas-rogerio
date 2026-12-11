@@ -222,7 +222,7 @@
 .howHeader {
   display: grid;
   gap: 0.55rem;
-  max-width: 34rem;
+  max-width: min(100%, 46rem);
 }
 
 .howKicker {
@@ -246,7 +246,8 @@
   color: var(--muted);
   font-size: 1.05rem;
   line-height: 1.55;
-  max-width: 36ch;
+  max-width: none;
+  white-space: nowrap;
 }
 
 .howSteps {
@@ -378,6 +379,10 @@
 
   .heroCopy {
     max-width: none;
+  }
+
+  .howLede {
+    white-space: normal;
   }
 
   .howSteps {
