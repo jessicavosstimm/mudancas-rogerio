@@ -53,10 +53,9 @@ export default function Home() {
             </span>
             <div className={styles.howCopy}>
               <h3>Monte o orçamento</h3>
-              <p>
-                Cômodos, distância e extras.
-                <br />
-                O total atualiza ao vivo.
+              <p className={styles.howBody}>
+                <span className={styles.howLine}>Cômodos, distância e extras.</span>
+                <span className={styles.howLine}>O total atualiza ao vivo.</span>
               </p>
             </div>
           </li>
@@ -66,10 +65,9 @@ export default function Home() {
             </span>
             <div className={styles.howCopy}>
               <h3>Gere o protocolo</h3>
-              <p>
-                Um número oficial pra acompanhar
-                <br />
-                o pedido com clareza.
+              <p className={styles.howBody}>
+                <span className={styles.howLine}>Um número oficial pra acompanhar</span>
+                <span className={styles.howLine}>o pedido com clareza.</span>
               </p>
             </div>
           </li>

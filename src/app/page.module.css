@@ -299,7 +299,19 @@
   color: var(--muted);
   font-size: 0.98rem;
   line-height: 1.5;
-  max-width: 28ch;
+  max-width: none;
+}
+
+.howBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.howLine {
+  display: block;
+  white-space: nowrap;
 }
 
 .footer {
@@ -390,7 +402,7 @@
     gap: 1.35rem;
   }
 
-  .howCopy p {
-    max-width: none;
+  .howLine {
+    white-space: normal;
   }
 }
