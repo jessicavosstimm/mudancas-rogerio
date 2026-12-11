@@ -1,4 +1,4 @@
-import type { QuoteBreakdown, QuoteInput } from "./pricing";
+import type { QuoteInput } from "./pricing";
 import { createBrowserSupabaseClient, hasSupabaseEnv } from "./supabase/client";
 
 export type SavedOrcamento = {
@@ -18,10 +18,23 @@ function nextLocalProtocol(): string {
   return `MR-${String(next).padStart(6, "0")}`;
 }
 
-export async function saveOrcamento(
-  input: QuoteInput,
-  quote: QuoteBreakdown,
-): Promise<SavedOrcamento> {
+/** Valores e protocolo são calculados no banco (RPC criar_orcamento); o front só manda as escolhas. */
+export function buildCriarOrcamentoArgs(input: QuoteInput) {
+  return {
+    p_comodos: input.rooms,
+    p_distancia_km: input.distanceKm,
+    p_desmontagem: input.desmontagem,
+    p_embalagem: input.embalagem,
+    p_itens_pesados: input.heavyItems,
+    p_icamento: input.icamento,
+    p_guarda_moveis: input.guardaMoveis,
+    p_andar_origem: input.floorOrigin,
+    p_andar_destino: input.floorDest,
+    p_fim_de_semana: input.weekend,
+  };
+}
+
+export async function saveOrcamento(input: QuoteInput): Promise<SavedOrcamento> {
   if (!hasSupabaseEnv()) {
     return { protocol: nextLocalProtocol(), mode: "local" };
   }
@@ -31,34 +44,20 @@ export async function saveOrcamento(
     return { protocol: nextLocalProtocol(), mode: "local" };
   }
 
-  const { data, error } = await supabase
-    .from("orcamentos")
-    .insert({
-      comodos: quote.roomsCharged,
-      distancia_km: input.distanceKm,
-      desmontagem: input.desmontagem,
-      embalagem: input.embalagem,
-      itens_pesados: Math.max(0, Math.floor(input.heavyItems || 0)),
-      icamento: input.icamento,
-      guarda_moveis: input.guardaMoveis,
-      andar_origem: input.floorOrigin,
-      andar_destino: input.floorDest,
-      fim_de_semana: input.weekend,
-      valor_base: quote.base,
-      valor_distancia: quote.distance,
-      valor_extras: quote.extras,
-      valor_andares: quote.floors,
-      desconto_pacote: quote.packageDiscount,
-      acrescimo_fds: quote.weekendSurcharge,
-      valor_total: quote.total,
-    })
-    .select("protocolo")
-    .single();
+  try {
+    const { data, error } = await supabase.rpc(
+      "criar_orcamento",
+      buildCriarOrcamentoArgs(input),
+    );
 
-  if (error || !data?.protocolo) {
-    console.warn("Falha ao gravar no Supabase; usando protocolo local.", error);
+    if (error || typeof data !== "string" || !data) {
+      console.warn("Falha ao gravar no Supabase; usando protocolo local.", error);
+      return { protocol: nextLocalProtocol(), mode: "local" };
+    }
+
+    return { protocol: data, mode: "supabase" };
+  } catch (err) {
+    console.warn("Falha ao gravar no Supabase; usando protocolo local.", err);
     return { protocol: nextLocalProtocol(), mode: "local" };
   }
-
-  return { protocol: String(data.protocolo), mode: "supabase" };
 }

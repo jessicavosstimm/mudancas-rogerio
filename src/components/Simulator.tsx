@@ -75,7 +75,7 @@ export default function Simulator() {
     setSaving(true);
     setError(null);
     try {
-      const saved = await saveOrcamento(input, quote);
+      const saved = await saveOrcamento(input);
       setProtocol(saved.protocol);
       setSaveMode(saved.mode);
       playLanded();
