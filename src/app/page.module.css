@@ -299,7 +299,8 @@
   color: var(--muted);
   font-size: 0.98rem;
   line-height: 1.5;
-  max-width: 28ch;
+  /* Wide enough for forced two-line bodies (esp. step 2 first line). */
+  max-width: 34ch;
 }
 
 .footer {
