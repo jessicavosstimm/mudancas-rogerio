@@ -38,9 +38,44 @@ export default function Home() {
         </div>
       </header>
 
-      <p id="fluxo" className={styles.flowStrip}>
-        Monte · Gere o protocolo · Envie no WhatsApp
-      </p>
+      <section id="fluxo" className={styles.how} aria-labelledby="how-title">
+        <header className={styles.howHeader}>
+          <p className={styles.howKicker}>Simples</p>
+          <h2 id="how-title">Como funciona</h2>
+          <p className={styles.howLede}>
+            Três passos. Sem surpresa no preço, sem texto pra digitar no WhatsApp.
+          </p>
+        </header>
+        <ol className={styles.howSteps}>
+          <li className={styles.howStep}>
+            <span className={styles.howIndex} aria-hidden="true">
+              1
+            </span>
+            <div className={styles.howCopy}>
+              <h3>Monte o orçamento</h3>
+              <p>Cômodos, distância e extras. O total atualiza ao vivo.</p>
+            </div>
+          </li>
+          <li className={styles.howStep}>
+            <span className={styles.howIndex} aria-hidden="true">
+              2
+            </span>
+            <div className={styles.howCopy}>
+              <h3>Gere o protocolo</h3>
+              <p>Um número oficial pra acompanhar o pedido com clareza.</p>
+            </div>
+          </li>
+          <li className={styles.howStep}>
+            <span className={styles.howIndex} aria-hidden="true">
+              3
+            </span>
+            <div className={styles.howCopy}>
+              <h3>Envie no WhatsApp</h3>
+              <p>Mensagem pronta com a composição e o protocolo.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
 
       <Simulator />
 
