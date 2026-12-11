@@ -314,6 +314,12 @@
   white-space: nowrap;
 }
 
+/* Locked two-line bodies — never soft-wrap a forced line (media queries must not undo this). */
+.howLineKeep {
+  display: block;
+  white-space: nowrap !important;
+}
+
 .footer {
   margin-top: auto;
   color: var(--muted);
@@ -400,9 +406,5 @@
   .howSteps {
     grid-template-columns: 1fr;
     gap: 1.35rem;
-  }
-
-  .howLine {
-    white-space: normal;
   }
 }
