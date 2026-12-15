@@ -45,10 +45,30 @@ npm start            # serve o build
 
 1. Crie um projeto em [supabase.com](https://supabase.com)
 2. No SQL Editor, rode `supabase/migrations/001_orcamentos.sql`
-3. Copie URL + anon key para `.env.local`
-4. Reinicie `npm run dev` e gere um protocolo — a linha deve aparecer na tabela `orcamentos`
+3. Em seguida, rode `supabase/migrations/002_criar_orcamento_rpc.sql`
+4. Copie URL + anon key para `.env.local`
+5. Reinicie `npm run dev` e gere um protocolo — a linha deve aparecer na tabela `orcamentos`
 
 O protocolo usa a sequência `orcamentos_protocolo_seq` (`MR-001001`, …).
+
+### Segurança do banco
+
+O front não lê nem grava a tabela direto. Ele chama a função `criar_orcamento`, que:
+
+- recebe só as escolhas (cômodos, km, extras, andares, fim de semana);
+- recalcula todos os valores no banco, com a mesma regra de `src/lib/pricing.ts`;
+- gera o protocolo e devolve só ele.
+
+A chave anon não tem `SELECT`/`INSERT` na tabela nem acesso à sequência. Para ver os orçamentos, use o Table Editor do Supabase (logado no painel).
+
+Se mudar a tabela de preços em `src/lib/pricing.ts`, mude também a função em uma nova migração.
+
+### Como rodar uma migração no SQL Editor
+
+1. Abra o projeto no [Supabase](https://supabase.com/dashboard) → **SQL Editor** → **New query**
+2. Abra o arquivo `.sql` no GitHub, copie todo o conteúdo e cole no editor
+3. Clique em **Run**. Deve aparecer `Success. No rows returned`
+4. A `002` pode ser rodada de novo sem problema
 
 ## Deploy (Vercel)
 
